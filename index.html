@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b161d">
+<title>PiPER LAB · 铰链体开合实验</title>
+<meta name="description" content="查看双臂 PiPER 在 25 类、912 件铰链体上的开合示范，查看各类资产的尺寸和随机场景视频。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="media/atlas.jpg" media="(min-width: 860px)">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="live.css">
+<script defer src="live.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></symbol>
+</svg>
+<header><div class="wrap head">
+<a class="brand" href="#atlas"><img alt="" width="34" height="34" src="mark.svg">PiPER <b>LAB</b></a>
+<nav aria-label="主要章节"><a href="#atlas" aria-current="location">资产图鉴</a><a href="#replays">开合视频</a><a href="#coverage">资产分布</a><a href="#protocol">采集方案</a><a href="#evaluation">训练评测</a></nav>
+<a class="export" href="assets.csv" download="PiPER_铰链体资产清单.csv"><svg><use href="#download"/></svg>资产清单</a>
+</div></header>
+<main>
+<section id="atlas" class="wrap">
+<div class="intro">
+<div><h1>铰链体开合实验</h1><p>双臂 PiPER 的仿真专家示范。每类选取一件，左图为闭合状态，右图为开启状态。</p></div>
+<div class="metrics">
+<div><strong>25</strong><span>资产类别</span></div>
+<div><strong>912</strong><span>资产总数</span></div>
+</div></div>
+<div class="toolrow">
+<span class="how"><svg><use href="#glass"/></svg>点选任一类别，查看大图和原速回放</span>
+<div class="tools"><button id="fullAtlas"><svg><use href="#zoom"/></svg>放大整图</button>
+<a href="media/atlas.jpg" download="PiPER_25类开合图鉴.jpg"><svg><use href="#download"/></svg>下载大图</a></div>
+</div>
+<div class="board">
+<img class="atlas" src="media/atlas.jpg" width="4000" height="2200" alt="25 类实物模型的闭合和开启对照，含侧开柜、翻盖盒与梳妆镜。">
+<div class="hotspots" id="hotspots"></div>
+</div>
+<div class="atlasnote"><span>图中件数为该类别通过开、关两项仿真验证的资产数。</span><span>每组图片取自同一条打开轨迹的首末画面。</span></div>
+</section>
+<section id="replays">
+<div class="wrap section">
+<div class="sectionhead"><div><h2>随机场景里的开与关</h2><p>左侧打开，右侧关上。两次仿真分别从双臂初始姿态出发，按原速并排播放。</p></div>
+<a class="dl" id="sceneDl" download><svg><use href="#download"/></svg>下载当前视频</a></div>
+<div class="shotlist" id="shotlist" aria-label="选择回放"></div>
+<div class="studio">
+<div class="film"><video playsinline controls muted preload="metadata" id="scene" aria-label="外观随机化的开合仿真回放"></video>
+<div class="tag open">打开</div><div class="tag shut">关上</div></div>
+<div class="trace">
+<div class="readings"><span>铰链角度</span><div><span class="open">打开 <b id="opening"></b></span><span class="shut">关上 <b id="closing"></b></span></div>
+<span id="clock"></span></div>
+<input aria-label="按铰链角度曲线定位回放时间" type="range" value="0" min="0" max="1000" step="1" id="jump">
+<svg id="angles" aria-hidden="true" viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M0 1h1000M0 32h1000M0 63h1000" class="gridlines"/><path id="openLine"/><path id="closeLine"/><path id="needle" d="M0 0v64"/></svg>
+</div>
+</div>
+<div class="info"><div><b id="sceneTitle"></b><p id="sceneNote"></p></div><div><b>画面说明</b><p id="renderNote">用第三人称视角重新渲染已验证的仿真轨迹。材质与灯光做了简化，动作沿用原记录。先完成的一侧停留在末帧。</p></div></div>
+</div>
+</section>
+<section id="coverage" class="wrap section">
+<div class="sectionhead"><div><h2>资产分布</h2>
+<p>共 25 类、912 件资产，均通过打开和关上两项仿真验证。</p></div>
+<a class="dl" href="categories.csv" download="PiPER_类别统计.csv"><svg><use href="#download"/></svg>下载类别统计</a></div>
+<div class="bars">
+<div><div class="barlabels"><span>原尺寸 <b>221</b></span><span>等比缩小 <b>691</b></span></div><div class="bar size"><i style="width:24.232456%"></i></div></div>
+</div>
+<div class="tabletools"><h3>各类别数量</h3>
+<label class="search"><svg><use href="#glass"/></svg><input id="search" type="search" aria-label="查找类别" placeholder="查找类别"></label></div>
+<div class="tablewrap"><table>
+<thead><tr><th>资产类别</th><th>总件数</th><th>原尺寸</th><th>等比缩小</th></tr></thead>
+<tbody id="counts"></tbody></table></div>
+<div class="tablebottom"><span id="countmsg" aria-live="polite"></span><button id="more" aria-expanded="false" aria-controls="counts"></button></div>
+</section>
+<section id="protocol">
+<div class="wrap section"><div class="sectionhead"><div><h2>每件资产怎么采</h2>
+<p>首批覆盖 25 类、44 件资产，已验收 100 条示范。每类分别采集两条打开和两条关上轨迹。</p></div></div>
+<div class="plan">
+<article><h3>随机采样位置和朝向</h3><p>以已成功的摆放为起点，改变桌面位置和朝向。保留底面和已验证的尺寸，检查把手、整条开合路径和桌边的间距。左右臂分别规划，优先选能走完整段且路程更短的一只。</p></article>
+<article><h3>分别验证打开和关上</h3><p>分别从合上和打开的状态开始，松开夹爪后检查门盖有没有回弹、底座有没有滑走。能在中间停稳的资产，再从同一个半开状态分别执行两条指令，检验动作是否随指令改变。</p></article>
+<article><h3>分开验证物理和外观</h3><p>30 条保留原外观，70 条随机调整桌面、墙面、灯光或相机成像参数。固定相机标定，独立验证铰链阻力和接触摩擦。</p></article>
+</div>
+<div class="spec">仿真设置 <span>物理 800 Hz</span><span>控制插值 100 Hz</span><span>轨迹记录 20 Hz</span></div>
+</div></section>
+<section id="evaluation" class="wrap section" aria-labelledby="live-title">
+<div class="sectionhead"><h2 id="live-title">训练与评测</h2><time id="live-time" hidden></time></div>
+<div id="hinge-progress" aria-live="polite">
+<div id="training" class="live-phase"><h3>模型训练</h3><span>读取中</span></div>
+<div id="hinge-eval" class="live-phase"><h3>仿真评测</h3><span>读取中</span></div>
+</div>
+<p id="live-error" role="status" hidden></p>
+<noscript>请启用 JavaScript 查看训练和评测状态。</noscript>
+</section>
+</main>
+<footer><div class="wrap"><span>PiPER LAB &nbsp; / &nbsp; 铰链体开合实验</span><span>资产快照 &nbsp; 2026.12.22</span></div></footer>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+<div class="vtop"><h3 id="viewerTitle"></h3><div class="tools"><a id="getMedia" download><svg><use href="#download"/></svg>下载</a><button id="closeViewer" aria-label="关闭"><svg><use href="#cross"/></svg></button></div></div>
+<div class="viewarea" id="viewarea"><img id="still" alt=""><video id="baseclip" playsinline controls muted preload="none" hidden></video></div>
+<div id="vbottom"><div class="vbutton"><button id="prev" aria-label="上一个类别"><svg><use href="#chev"/></svg></button><span id="imgNo"></span><button id="next" aria-label="下一个类别"><svg><use href="#chev"/></svg></button></div>
+<span id="imgNote"></span><button id="toggleClip"></button></div>
+</dialog>
+</body></html>
